@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>NanDj - DJ Evenimente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin:0; font-family:'Poppins', Arial, sans-serif;
+      background: radial-gradient(ellipse 100% 70% at 50% 10%, #434a83 70%, #13122e 100%);
+      min-height:100vh;
+      overflow-x: hidden;
+    }
+    #intro {
+      position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:5000;
+      background:#000;display:flex;align-items:center;justify-content:center;
+      transition: opacity .8s;
+    }
+    #intro span {
+      color:#fff; font-size:7vw; font-weight: bold; letter-spacing:32px;filter:blur(0px);
+      font-family:'Poppins', Arial, sans-serif;
+    }
+    .header {
+      padding:38px 0 10px 0;
+      text-align:right;
+    }
+    .header-title {
+      color:#fff;font-size:1.3rem;font-weight:700;padding:12px 28px;letter-spacing:2px;
+      font-family:'Poppins', Arial, sans-serif;
+    }
+    .hero {
+      display:flex;align-items:center;justify-content:center; flex-direction:column;
+      min-height:60vh;position:relative;
+    }
+    .hero-bg {
+      position:absolute;z-index:1;width:95vw;height:380px;top:-10px;left:2vw;
+      background:radial-gradient(circle at 34% 50%, #e7a168 0%, #4245ab 35%,#13122e 100%);
+      border-radius:46vw;filter:blur(26px)
+    }
+    .hero-content {
+      position:relative;z-index:2;text-align:left;
+      max-width:400px;
+      padding-top:56px;
+      display:flex;flex-direction:column;align-items:center;
+    }
+    .hero-img {
+      width:220px;height:220px;object-fit:contain;
+      border-radius:32px;
+      box-shadow:0 0 40px #97fad650, 0 4px 24px #121328;
+      border:2px solid #e7a16890;
+      margin-bottom:20px;
+      background:#232431;
+      padding:12px;
+      display:block;
+    }
+    .hero-title {
+      font-size:2.3rem;font-weight:800;color:#fff;filter:drop-shadow(0px 2px 8px #97fad6);
+      font-family:'Poppins', Arial, sans-serif;
+      margin-bottom:9px;
+    }
+    .hero-desc {
+      font-size:1.35rem;color:#97fad6;font-weight:500;text-shadow:0 2px 14px #1e1e32;
+      margin-bottom:12px;text-align:center;
+      font-family:'Poppins', Arial, sans-serif;
+    }
+    .hero-gear {
+      font-size:1rem;color:#e7a168;text-shadow:0 1px 6px #fff2;
+      font-family:'Poppins', Arial, sans-serif;
+      text-align:center;
+    }
+    .prices {
+      max-width:600px;margin:38px auto 0 auto; background:rgba(35,36,49,0.92);
+      border-radius:23px;padding:32px 24px;box-shadow:0 0 30px #e7a16890;
+    }
+    .prices-title {
+      font-size:1.35rem;color:#97fad6;font-weight:700;margin-bottom:18px;
+      font-family:'Poppins', Arial, sans-serif;
+      text-align:center;
+    }
+    .price-list {
+      display:flex;flex-wrap:wrap;gap:18px;justify-content:center;
+    }
+    .price-item {
+      flex:1;background:#232431cc;padding:19px;border-radius:14px;color:#fff;
+      font-size:1.09rem;margin-bottom:12px;
+      font-family:'Poppins', Arial, sans-serif;
+      box-shadow:0 3px 18px #434a8360;
+      min-width:180px;text-align:left;
+      max-width:200px;
+    }
+    .price-item span { color:#e7a168;font-weight:700;float:right;}
+    .gallery {
+      max-width:900px;margin:45px auto 0 auto;display:flex;flex-wrap:wrap;gap:27px;justify-content:center;
+    }
+    .gallery-item {
+      background:#232431cc;padding:16px 12px 20px 12px;border-radius:18px;width:210px;min-height:230px;
+      box-shadow:0 2px 18px #97fad620;
+      margin-bottom:14px;
+      text-align:center;
+      font-family:'Poppins', Arial, sans-serif;
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    }
+    .gallery-img {
+      width:186px;
+      height:120px;
+      object-fit:contain;
+      background:#232431;
+      border-radius:12px;
+      box-shadow:0 2px 8px #111;
+      padding:7px;
+      display:block;
+    }
+    .gallery-desc {
+      margin-top:8px;color:#fff;font-weight:500;
+      font-size:1rem;
+    }
+    .contact {
+      max-width:530px;margin:55px auto 0 auto;background:#232431cc;border-radius:23px;
+      padding:32px 24px;text-align:center;box-shadow:0 0 30px #e7a16890;
+      font-family:'Poppins', Arial, sans-serif;
+    }
+    .contact-title {
+      font-size:1.3rem;color:#e7a168;font-weight:700;margin-bottom:16px;
+    }
+    .contact-instagram {
+      background:#97fad6;color:#232431;font-weight:700;border-radius:19px;
+      padding:13px 32px;text-decoration:none;font-size:1.17rem;box-shadow:0 2px 9px #1e1e1e;
+      display:inline-block;margin-bottom:9px;transition:background .2s;
+    }
+    .contact-instagram:hover { background:#e7a168;color:#232431; }
+    .contact-email {
+      color:#fff;margin-top:14px;font-size:1.09rem;
+      font-family:'Poppins', Arial, sans-serif;
+    }
+    .footer {
+      margin:68px 0 12px 0;text-align:center;color:#fff;font-size: .97rem;
+      font-family:'Poppins', Arial, sans-serif;
+    }
+    @media (max-width:900px){
+      .hero-bg{height:220px;}
+      .hero-img{width:92vw;height:170px;}
+      .gallery,.price-list{gap:12px;}
+      .gallery-item{width:97vw;min-height:140px;}
+      .gallery-img{width:94vw;}
+    }
+    @media (max-width:600px){
+      .header-title{font-size:1.05rem;padding:7px;}
+      .hero-title,.prices-title,.contact-title{font-size:1.1rem;}
+      .prices{padding:10px 2px;}
+      .gallery-item{padding:8px 2px 12px 2px;}
+      .gallery-img{height:110px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- BLACK SCREEN INTRO -->
+  <div id="intro">
+    <span>NDJ</span>
+  </div>
+  <script>
+    setTimeout(function(){
+      document.getElementById("intro").style.opacity = "0";
+      setTimeout(function(){
+        document.getElementById("intro").style.display = "none";
+      }, 600);
+    }, 2500);
+  </script>
+  <!-- HEADER -->
+  <div class="header">
+    <span class="header-title">NanDj</span>
+  </div>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <!-- Logo NDJ premium -->
+      <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ab32a676-c36e-4519-85af-7dd98c837362.png" alt="Logo NDJ premium" class="hero-img">
+      <div class="hero-title">NanDj</div>
+      <div class="hero-desc">DJ profesional pentru orice eveniment. Atmosferă, aparatură, vibe la maxim!</div>
+      <div class="hero-gear">Boxe, stații, microfoane — tot ce ai nevoie pentru show!</div>
+    </div>
+  </div>
+  <!-- PRETURI -->
+  <div class="prices">
+    <div class="prices-title">Prețuri Evenimente</div>
+    <div class="price-list">
+<div class="price-item">
+  Nuntă <br>
+  <span style="color:#e7a168;">Pe toată durata: <b>4500 RON</b></span><br>
+  <span style="color:#97fad6;">Doar pe noapte: <b>3500 RON</b></span>
+</div>
+      <div class="price-item">Majorat <span>2500 RON</span></div>
+      <div class="price-item">Botez <span>3000 RON</span></div>
+      <div class="price-item">Privat/Extensie <span>300 RON/oră</span></div>
+    </div>
+  </div>
+  <!-- GALERIE APARATURA -->
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="https://www.senia.ro/463-large_default/boxa-pasiva-behringer-eurolive-professional-b1220-pro.jpg" alt="2 boxe BEHRINGER" class="gallery-img">
+      <div class="gallery-desc">2 boxe BEHRINGER - sunet profesional.</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://s13emagst.akamaized.net/products/17083/17082200/images/res_8682f2a2518cb8e527bfd63cb8b2992c.jpg" alt="2 boxe SOLTON" class="gallery-img">
+      <div class="gallery-desc">2 boxe SOLTON - performanță ridicată.</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://thumbs.static-thomann.de/thumb//orig/pics/prod/254038.webp" alt="Dynacord Powermate 1000-3" class="gallery-img">
+      <div class="gallery-desc">Stație Dynacord - control total.</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.partysound.ro/13962-large_default/amplificator-behringer-ep4000.jpg" alt="Amplificator Behringer EP4000" class="gallery-img">
+      <div class="gallery-desc">Amplificator Behringer EP4000.</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.sonorizaricluj.ro/wp-content/uploads/2018/10/26988.jpg" alt="Microfon" class="gallery-img">
+      <div class="gallery-desc">Microfon - distracție garantată.</div>
+    </div>
+  </div>
+  <!-- CONTACT -->
+  <div class="contact">
+    <div class="contact-title">Contact NanDj</div>
+    <a href="https://www.instagram.com/ndj_evenimente" class="contact-instagram" target="_blank">@ndj_evenimente</a>
+  </div>
+  <div class="footer">NanDj &copy; 2025 | Powered by Vibes</div>
+</body>
+</html>
